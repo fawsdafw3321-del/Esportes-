@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<!-- TELA DE LOGIN -->
+<div id="login-screen" style="
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#0a0a0a;
+  position:fixed;
+  width:100%;
+  top:0;
+  left:0;
+  z-index:9999;
+">
+  <div class="container" style="max-width:450px;">
+    <div class="card p-4 text-white" style="background:#111; border-radius:15px; border:1px solid #333;">
+      <h2 class="text-center text-warning mb-4">Entrar</h2>
+
+      <form onsubmit="loginUser(event)">
+        <div class="mb-3">
+          <label class="form-label">E-mail</label>
+          <input id="loginEmail" type="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Senha</label>
+          <input id="loginPassword" type="password" class="form-control" required>
+        </div>
+
+        <button class="btn btn-warning w-100 fw-bold mt-2">Entrar</button>
+
+        <p class="mt-3 text-center text-secondary">
+          Não tem conta?
+          <a href="#" onclick="showRegister()" class="text-warning">Registrar</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- TELA DE REGISTRO -->
+<div id="register-screen" style="
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:#0a0a0a;
+  position:fixed;
+  width:100%;
+  top:0;
+  left:0;
+  z-index:9999;
+">
+  <div class="container" style="max-width:450px;">
+    <div class="card p-4 text-white" style="background:#111; border-radius:15px; border:1px solid #333;">
+      <h2 class="text-center text-warning mb-4">Registrar</h2>
+
+      <form onsubmit="registerUser(event)">
+        <div class="mb-3">
+          <label class="form-label">Nome</label>
+          <input id="regName" type="text" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">E-mail</label>
+          <input id="regEmail" type="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Senha</label>
+          <input id="regPassword" type="password" class="form-control" required>
+        </div>
+
+        <button class="btn btn-warning w-100 fw-bold mt-2">Criar Conta</button>
+
+        <p class="mt-3 text-center text-secondary">
+          Já tem conta?
+          <a href="#" onclick="showLogin()" class="text-warning">Login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esportes+ | Portal Esportivo</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+}
+body {
+  background: linear-gradient(135deg, #0a0a0a, #1f1f1f);
+  color: #fff;
+}
+
+/* Navbar custom */
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.5em;
+}
+.nav-link.active, .nav-link:hover {
+  color: #ffb400 !important;
+}
+
+/* Section titles */
+h1, h2 {
+  text-align: center;
+  color: #ffb400;
+  margin-bottom: 25px;
+}
+p {
+  line-height: 1.6;
+  text-align: justify;
+  margin-bottom: 20px;
+}
+
+/* Card style */
+.card-custom {
+  background: #181818;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  transition: 0.3s;
+}
+.card-custom:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255,180,0,0.4);
+}
+.card-custom img {
+  height: 160px;
+  object-fit: cover;
+}
+.img-box {
+  flex: 1;
+  background: linear-gradient(to bottom right, #00ff88, #007a3d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.content-box {
+  flex: 1;
+  background: #1a1a1a;
+  padding: 60px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+}
+.form-box h2 {
+  font-size: 2em;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #00ff88;
+}
+.input-box {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.input-box span {
+  font-size: 0.9em;
+  margin-bottom: 8px;
+  color: #ccc;
+}
+.input-box input[type="email"],
+.input-box input[type="password"],
+.input-box input[type="text"] {
+  padding: 10px;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  background: #222;
+  color: #fff;
+  transition: 0.3s;
+}
+.input-box input:focus {
+  box-shadow: 0 0 8px #00ff88;
+}
+.remember {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 0.9em;
+}
+.remember a {
+  color: #00ff88;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.remember a:hover {
+  text-decoration: underline;
+}
+.input-box input[type="submit"] {
+  background: #00ff88;
+  border: none;
+  color: #000;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.input-box input[type="submit"]:hover {
+  background: #00cc6a;
+  transform: scale(1.02);
+}
+.input-box p {
+  text-align: center;
+  font-size: 0.9em;
+  color: #aaa;
+}
+.input-box p a {
+  color: #00ff88;
+  text-decoration: none;
+  font-weight: bold;
+}
+.input-box p a:hover {
+  text-decoration: underline;
+}
+footer {
+  background: #111;
+  text-align: center;
+  padding: 20px;
+  color: #bbb;
+  margin-top: 50px;
+}
+</style>
+</head>
+<body>
+
+ <div id="site-content" style="display:none;">
+   
+<!-- Navbar -->
+ 
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand text-warning" href="#">🏆 Esportes+</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto gap-3">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#futebol">Futebol</a></li>
+        <li class="nav-item"><a class="nav-link" href="#basquete">Basquete</a></li>
+        <li class="nav-item"><a class="nav-link" href="#natacao">Natação</a></li>
+        <li class="nav-item"><a class="nav-link" href="#formula1">Fórmula 1</a></li>
+        <li class="nav-item"><a class="nav-link" href="#lutas">Lutas</a></li>
+        <li class="nav-item">
+  <span id="userDisplay" class="nav-link text-warning fw-bold"></span>
+</li>
+
+<li class="nav-item">
+  <a href="#" onclick="logout()" class="nav-link text-danger fw-bold">Logout</a>
+</li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="py-5">
+  <div class="container">
+    <h1>Bem-vindo ao Mundo dos Esportes!</h1>
+    <p>Aqui você encontra informações sobre os esportes mais emocionantes do mundo: Futebol, Basquete, Natação, Fórmula 1 e Lutas. Explore cada modalidade e conheça mais sobre seus atletas e curiosidades!</p>
+
+    <div class="row g-4 mt-4">
+      <div class="col-md-4">
+        <a class="card card-custom text-decoration-none text-white h-100" href="#futebol">
+          <img src="https://media.istockphoto.com/id/1163749879/pt/foto/soccer-player-kicks-a-ball.jpg?s=612x612&w=0&k=20&c=fkBh5iJ5LJeclEOz6cdfI-UqpDPnO0ZTxoHLlGcj0NI=" class="card-img-top" alt="Futebol">
+          <div class="card-body text-center">
+            <h5 class="card-title text-warning">Futebol</h5>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a class="card card-custom text-decoration-none text-white h-100" href="#basquete">
+          <img src="https://plus.unsplash.com/premium_photo-1661872981731-54199736e0e1?ixlib=rb-4.1.0&auto=format&fit=crop&q=60&w=500" class="card-img-top" alt="Basquete">
+          <div class="card-body text-center">
+            <h5 class="card-title text-warning">Basquete</h5>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a class="card card-custom text-decoration-none text-white h-100" href="#natacao">
+          <img src="https://media.istockphoto.com/id/1286864435/pt/foto/50-meter-sports-pool-swimming-pool-underwater-background.jpg?s=612x612&w=0&k=20&c=Lueg7pjPuCUMc5qJHVBPxceck1DYLUeo-YfLUpy3KgI=" class="card-img-top" alt="Natação">
+          <div class="card-body text-center">
+            <h5 class="card-title text-warning">Natação</h5>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a class="card card-custom text-decoration-none text-white h-100" href="#formula1">
+          <img src="https://media.istockphoto.com/id/506149254/pt/foto/cockpit-da-ferrari-f1-bolide-no-visor.jpg?s=612x612&w=0&k=20&c=_nqE0KF2dWxOrfEN61UkHUxoo17iChcWjETALgR5ATI=" class="card-img-top" alt="Fórmula 1">
+          <div class="card-body text-center">
+            <h5 class="card-title text-warning">Fórmula 1</h5>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a class="card card-custom text-decoration-none text-white h-100" href="#lutas">
+          <img src="https://media.istockphoto.com/id/509430084/pt/foto/a-rapariga-com-cinto-preto-karat%C3%A9.jpg?s=612x612&w=0&k=20&c=XclEM8GBVeCyNnrmn77-5uOiX7i5UGbeG5J98unBVk8=" class="card-img-top" alt="Lutas">
+          <div class="card-body text-center">
+            <h5 class="card-title text-warning">Lutas</h5>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Esportes seções individuais -->
+<section id="futebol" class="py-5">
+  <div class="container">
+    <h2>⚽ Futebol</h2>
+    <p>O futebol é o esporte mais popular do planeta, acompanhando a vida de bilhões de pessoas e marcando culturas em todos os cantos do mundo. Ele transcende a ideia de competição e se transforma em expressão social, econômica e emocional. Desde os gramados impecáveis dos grandes estádios até as ruas simples onde crianças improvisam uma bola, o futebol está sempre presente, acessível e vibrante.
+
+Ao longo da história, o esporte revelou gênios que se tornaram ícones globais. Pelé encantou gerações com seu talento incomparável, enquanto Maradona entrou para a eternidade com lances mágicos e momentos épicos. Na era moderna, Messi e Cristiano Ronaldo elevaram o nível de competitividade e técnica, criando uma rivalidade que marcou uma geração inteira.
+
+Dentro de campo, o futebol mistura estratégia, habilidade, resistência e criatividade. Cada partida é imprevisível, capaz de surpreender com viradas históricas, defesas milagrosas e gols que ficam gravados na memória. Fora de campo, ele movimenta bilhões em transmissões, patrocínios, turismo e vendas de jogadores, tornando-se um dos pilares da economia esportiva mundial.
+
+Além disso, o futebol é uma poderosa ferramenta social. Ele une torcidas, gera debates, inspira jovens e transforma vidas em comunidades onde o esporte representa esperança. Por tudo isso, o futebol não é apenas um jogo: é um fenômeno global que conecta pessoas, desperta emoções profundas e continua crescendo ao longo das gerações..</p>
+    <img src="https://media.istockphoto.com/id/1163749879/pt/foto/soccer-player-kicks-a-ball.jpg?s=612x612&w=0&k=20&c=fkBh5iJ5LJeclEOz6cdfI-UqpDPnO0ZTxoHLlGcj0NI=" alt="Campo de Futebol" class="img-fluid rounded">
+  </div>
+</section>
+
+<section id="basquete" class="py-5">
+  <div class="container">
+    <h2>🏀 Basquete</h2>
+    basquete: {
+    title: 'Basquete',
+    content: `
+      <p>O basquetebol ou basquete é um esporte coletivo jogado por duas equipes, que têm o objetivo de fazer pontos ao acertar a bola na cesta do adversário, o alvo fixo na quadra. A prática é caracterizada por ser dinâmica que envolve diferentes capacidades físicas, como a agilidade e a coordenação motora.
+
+O esporte é um dos mais populares do mundo, praticado atualmente por mais de 300 milhões de pessoas, nos mais de 170 países filiados à Federação Internacional de Basquetebol (Fiba).
+Regras do basquete
+O basquete é jogado por dois times com cinco jogadores de cada equipe em quadra. Os objetivos são: </p>
+     <!-- DIVISÃO VERTICAL COM ÍCONE CENTRAL -->
+<div class="row justify-content-center align-items-center" style="margin: 30px 0;">
+  <div class="col-md-5 col-12 my-2">
+    <div class="p-4" style="background:#222; color:#fff; border-radius:15px;">
+      <h4>Ataque</h4>
+      <p>Arremessar e acertar a bola na cesta do time adversário o maior número de vezes possível ao longo da partida.</p>
+    </div>
+  </div>
+  <div class="col-md-2 col-12 text-center my-3">
+    <!-- Ícone central, pode trocar por outro -->
+    <span style="display:inline-block; background:#1a1a1a; color:#fff; border-radius:50%; width:60px; height:60px; line-height:60px; font-size:2em; border:2px solid #fff;">
+      &times;
+    </span>
+  </div>
+  <div class="col-md-5 col-12 my-2">
+    <div class="p-4" style="background:#222; color:#fff; border-radius:15px;">
+      <h4>Defesa</h4>
+      <p>Bloquear a equipe oponente para que não realize o ataque.</p>
+    </div>
+  </div>
+</div> 
+<p>As medidas da quadra de basquete têm as dimensões de 28 metros de comprimento por 15 metros de largura. Na quadra, as cestas devem ficar fixadas em estruturas a 3,05 metros de distância do chão e localizadas nas extremidades.
+As partidas duram quatro tempos de 10 minutos, com exceção do maior campeonato estadunidense de equipes, a NBA, em que os tempos duram 12 minutos.
+
+Além de ser um jogo em que o jogador só pode andar com a bola quicando-a (batendo-a no chão), a marcação de pontos do basquetebol é diferente se comparado a outros esportes coletivos, como o vôlei e o futebol.
+
+Há variação na pontuação de acordo com a situação de ataque. Veja:
+
+1 ponto: arremessos feitos em situação de lance livre.
+
+2 pontos: cestas em condições normais de jogo.
+
+3 pontos: arremesso executado antes da linha situada a 6,2 metros da cesta, conhecida como linha dos três.
+
+Na partida, são consideradas faltas as seguintes situações:
+
+O jogador dar mais de dois passos sem quicar a bola.
+
+O jogador segurar a bola por mais de cinco segundos sem arremessá-la, seja para a cesta, seja para outro jogador de sua equipe.
+
+O jogador ficar mais de três segundos dentro do garrafão.
+
+Tocar no braço e na mão de quem estiver com a bola.
+Fundamentos do basquete
+O basquete é composto por cinco fundamentos essenciais em sua partida. São eles:</p>
+<!-- Nav Tabs Bootstrap com 5 abas -->
+<ul class="nav nav-tabs" id="myTab" role="tablist" style="background:#222; border-radius:12px 12px 0 0; border:none;">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" id="tab1-tab" data-bs-toggle="tab" data-bs-target="#tab1" type="button" role="tab" aria-controls="tab1" aria-selected="true" style="color:#fff; background:#222; border:none;">Passe</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="tab2-tab" data-bs-toggle="tab" data-bs-target="#tab2" type="button" role="tab" aria-controls="tab2" aria-selected="false" style="color:#fff; background:#222; border:none;"> Drible</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="tab3-tab" data-bs-toggle="tab" data-bs-target="#tab3" type="button" role="tab" aria-controls="tab3" aria-selected="false" style="color:#fff; background:#222; border:none;">Rebote</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="tab4-tab" data-bs-toggle="tab" data-bs-target="#tab4" type="button" role="tab" aria-controls="tab4" aria-selected="false" style="color:#fff; background:#222; border:none;">Lance Livre</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="tab5-tab" data-bs-toggle="tab" data-bs-target="#tab5" type="button" role="tab" aria-controls="tab5" aria-selected="false" style="color:#fff; background:#222; border:none;">Arremesso</button>
+  </li>
+</ul>
+<div class="tab-content" id="myTabContent" style="background:#222; color:#fff; border-radius:0 0 12px 12px; padding:24px; border:none; min-height:180px;">
+  <div class="tab-pane fade show active" id="tab1" role="tabpanel" aria-labelledby="tab1-tab">
+    <b>Passe</b> <br>
+    Lançamento da bola para outro jogador da mesma equipe. O passe pode ser realizado das seguintes formas:
+de peito, ao empurrar a bola com as duas mãos;
+
+com uma das mãos;
+
+passe quicado;
+
+por cima do ombro;
+
+por cima da cabeça.
+
+Importante: O tipo mais comum é o de peito, caracterizado por um passe mais rápido e com trajetória linear. Para avançar na quadra e ganhar espaço, é fundamental que os jogadores explorem a troca de passes.
+
+  </div>
+  <div class="tab-pane fade" id="tab2" role="tabpanel" aria-labelledby="tab2-tab">
+    <b>Drible</b> <br>
+    Jogada em que a bola é quicada no chão com o objetivo de ultrapassar o adversário e chegar mais próximo à cesta ou buscar uma melhor posição tática para a equipe. É necessário uma boa coordenação motora dos membros superiores.</div>
+  <div class="tab-pane fade" id="tab3" role="tabpanel" aria-labelledby="tab3-tab">
+    <b>Rebote</b> <br>
+   Quando o jogador pega a bola depois que outro jogador erra o arremesso. O rebote pode ser de ataque ou defesa. É fundamental estar preparado para os rebotes, já que pode ser uma situação de jogo decisiva para um contra-ataque.
+  </div>
+  <div class="tab-pane fade" id="tab4" role="tabpanel" aria-labelledby="tab4-tab">
+    <b>Lance Livre</b> <br>
+   Arremesso sem a marcação que acontece após uma falta ou quando a equipe atinge o limite de cinco faltas por bloco de tempo do jogo. </div>
+  <div class="tab-pane fade" id="tab5" role="tabpanel" aria-labelledby="tab5-tab">
+    <b>Arremesso</b> <br>
+   Fundamento primordial no basquete, o lançamento é a jogada em que o atleta arremessa a bola em direção à cesta com o objetivo de pontuar. Entre os tipos de arremesso, estão:
+Bandeja: quando o jogador arremessa a bola na tabela para cair dentro da cesta.
+
+Gancho: quando, perto da tabela, o atleta projeta a bola com o seu corpo e arremessa utilizando uma das mãos.
+
+  </div>
+</div>
+    <style>
+        body {
+            background: #222;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+        .accordion {
+            width: 400px;
+            margin: 30px auto;
+            background: #111;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .accordion-item {
+            border-bottom: 1px solid #333;
+        }
+        .accordion-title {
+            background: #136385;
+            padding: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            text-align: left;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        .accordion-title.active {
+            background: #289ad2;
+        }
+        .accordion-content {
+            background: #222;
+            padding: 15px;
+            display: none;
+            color: #fff;
+            font-size: 15px;
+        }
+        .accordion-content.active {
+            display: block;
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const titles = document.querySelectorAll('.accordion-title');
+            titles.forEach(title => {
+                title.addEventListener('click', function () {
+                    const content = this.nextElementSibling;
+                    const isOpen = content.classList.contains('active');
+                    document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('active'));
+                    document.querySelectorAll('.accordion-title').forEach(t => t.classList.remove('active'));
+                    if (!isOpen) {
+                        content.classList.add('active');
+                        this.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+    <div class="accordion">
+        <div class="accordion-item">
+            <button class="accordion-title">Armador</button>
+            <div class="accordion-content">
+     É considerado, de maneira geral, aquele que melhor dribla e faz o passe de bola do time, às vezes, é chamado de ala esquerda.
+            </div>
+        </div>
+        <div class="accordion-item">
+            <button class="accordion-title">Lançador</button>
+            <div class="accordion-content">
+           Também conhecido como escolta, é o melhor que arremessa no time. Sua função é defender o armador e tentar ganhar espaço na quadra para arremessar a bola sem ser bloqueado.
+            </div>
+        </div>
+        <div class="accordion-item">
+            <button class="accordion-title">Ala/Pivô</button>
+            <div class="accordion-content">
+          Próximo da cesta, este jogador se movimenta com o intuito de desmarcar e receber a bola nas situações de arremesso intermediário. Essa posição também possui habilidade com rebotes.
+            </div>
+        </div>
+        <div class="accordion-item">
+            <button class="accordion-title">Ala/Lateral</button>
+            <div class="accordion-content">
+            É o mais versátil do time, com habilidades como o equilíbrio. Geralmente, é melhor lançador do que o pivô e tende a ser mais baixo do que ele.
+            </div>
+        </div>
+        <div class="accordion-item">
+            <button class="accordion-title">Pivô</button>
+            <div class="accordion-content">
+         Também conhecido como central, geralmente é o mais alto da equipe. Sua função é permitir uma proximidade com a cesta, possibilitando um arremesso fácil. No momento da defesa, ele busca bloquear os arremessos e pegar os rebotes.
+            </div>
+        </div>
+    </div>
+    <img src="https://plus.unsplash.com/premium_photo-1661872981731-54199736e0e1?ixlib=rb-4.1.0&auto=format&fit=crop&q=60&w=500" alt="Basquete" class="img-fluid rounded">
+  </div>
+</section>
+
+<section id="natacao" class="py-5">
+  <div class="container">
+    <h2>🏊 Natação</h2>
+    <p>A natação é um dos esportes mais completos e benéficos para o corpo humano, sendo amplamente recomendada para todas as idades. Trabalhando diversos grupos musculares ao mesmo tempo, ela melhora a respiração, fortalece o sistema cardiovascular e contribui para o condicionamento físico geral. Por ser praticada na água, reduz o impacto nas articulações, tornando-se ideal tanto para atletas de alto rendimento quanto para pessoas em reabilitação ou iniciantes.
+
+Presente desde os primeiros Jogos Olímpicos da era moderna, a natação é uma das modalidades mais tradicionais do mundo esportivo. Ao longo dos anos, grandes nomes transformaram o esporte, com destaque para Michael Phelps, considerado o maior nadador de todos os tempos e recordista absoluto em medalhas olímpicas. Sua técnica, disciplina e velocidade elevaram o nível competitivo da natação a patamares inéditos.
+
+As provas de natação são extremamente variadas, incluindo estilos como crawl, costas, peito e borboleta, além de diferentes distâncias que exigem resistência, explosão e precisão técnica. Em competições, um simples detalhe — como a virada, a saída do bloco ou a coordenação dos movimentos — pode determinar a vitória por milésimos de segundo.
+
+Além das piscinas olímpicas, a natação também tem forte presença em provas de águas abertas, onde os atletas enfrentam longas distâncias, correntes e variações naturais do ambiente. Esses desafios tornam o esporte ainda mais emocionante e exigente.
+
+Mais do que competição, a natação é um estilo de vida saudável. Ela ajuda a controlar o peso, melhora o humor, reduz o estresse e aumenta a capacidade pulmonar. Por tudo isso, a natação continua sendo uma das práticas físicas mais valorizadas no mundo, promovendo bem-estar, desempenho e qualidade de vida.</p>
+    <img src="https://media.istockphoto.com/id/1286864435/pt/foto/50-meter-sports-pool-swimming-pool-underwater-background.jpg?s=612x612&w=0&k=20&c=Lueg7pjPuCUMc5qJHVBPxceck1DYLUeo-YfLUpy3KgI=" alt="Natação" class="img-fluid rounded">
+  </div>
+</section>
+
+<section id="formula1" class="py-5">
+  <div class="container">
+    <h2>🏎️ Fórmula 1</h2>
+    <p>A Fórmula 1 é considerada o ápice do automobilismo mundial, reunindo o que há de mais avançado em tecnologia, engenharia e desempenho. Em suas pistas, carros projetados ao limite da física atingem velocidades impressionantes, enquanto pilotos precisam demonstrar precisão milimétrica, reflexos excepcionais e coragem absoluta a cada curva.
+Desde sua criação em 1950, a F1 construiu uma história de ídolos, rivalidades e momentos inesquecíveis que moldaram o esporte.
+
+Ao longo das décadas, pilotos lendários como Ayrton Senna, Michael Schumacher, Alain Prost e Lewis Hamilton se tornaram símbolos de excelência e competitividade. Suas conquistas inspiraram gerações e elevaram a categoria ao status de espetáculo global. Paralelamente, equipes icônicas como Ferrari, McLaren, Mercedes e Red Bull desenvolveram máquinas cada vez mais sofisticadas, impulsionando a evolução tecnológica do automobilismo.
+
+Os carros da Fórmula 1 são verdadeiros laboratórios sobre rodas. Tudo neles é pensado para maximizar desempenho: aerodinâmica refinada, motores híbridos poderosos, materiais ultraleves e sistemas eletrônicos de alta precisão. Grande parte das inovações criadas na F1 acaba sendo aplicada posteriormente em carros de rua, mostrando o impacto direto do esporte na indústria automotiva.
+
+As corridas, realizadas em circuitos clássicos e urbanos ao redor do mundo, combinam estratégia, velocidade e resistência. Um simples pit stop, a escolha dos pneus ou uma mudança no clima pode alterar completamente o resultado da prova.
+Com transmissões globais, grandes patrocinadores e fãs apaixonados, a Fórmula 1 continua sendo um dos esportes mais emocionantes do planeta, unindo tradição, inovação e adrenalina em cada temporada.</p>
+    <img src="https://media.istockphoto.com/id/506149254/pt/foto/cockpit-da-ferrari-f1-bolide-no-visor.jpg?s=612x612&w=0&k=20&c=_nqE0KF2dWxOrfEN61UkHUxoo17iChcWjETALgR5ATI=" alt="Fórmula 1" class="img-fluid rounded">
+  </div>
+</section>
+
+<section id="lutas" class="py-5">
+  <div class="container">
+    <h2>🥋 Lutas</h2>
+    <p>As lutas são uma das formas mais antigas de atividade física e cultural, presentes em diversas civilizações ao longo da história. Desde os gladiadores na Roma Antiga até as artes marciais do Oriente, cada cultura desenvolveu suas próprias técnicas e estilos de combate. Hoje, as lutas não são apenas uma forma de defesa pessoal, mas também um esporte que promove disciplina, respeito e saúde física e mental. No mundo moderno, as lutas se manifestam em competições internacionais, academias de treinamento e até mesmo em eventos de entretenimento, como o UFC (Ultimate Fighting Championship).
+Além de serem práticas esportivas e culturais, as lutas carregam consigo uma rica história e um profundo significado cultural. Por exemplo, o judô foi a primeira arte marcial a se tornar um esporte olímpico, estreando nos Jogos Olímpicos de Tóquio em 1964. O MMA (Mixed Martial Arts), por outro lado, é uma modalidade que tem crescido rapidamente em popularidade, combinando técnicas de várias artes marciais em combates eletrizantes. Compreender as origens, características e a evolução dessas lutas ajuda não apenas a valorizá-las como práticas esportivas, mas também a reconhecer sua importância cultural e histórica.</p>
+   <body>
+    <!-- SLIDE AQUI -->
+    <div class="slide-container">
+        <div class="slide">
+           <h2>Boxe</h2>
+            <p>O boxe é uma das modalidades de luta mais antigas e populares no mundo. Sua origem remonta à Grécia Antiga, onde era praticado como um dos esportes dos Jogos Olímpicos. No boxe, dois competidores usam luvas acolchoadas e lutam em um ringue, utilizando apenas os punhos para atacar e defender. As lutas são divididas em rounds, e os pugilistas tentam nocautear o adversário ou vencer por pontos, dependendo da técnica e estratégia empregadas.
+Além de sua relevância histórica, o boxe é conhecido por ter produzido alguns dos maiores atletas da história do esporte, como Muhammad Ali, Mike Tyson e Sugar Ray Leonard. Esses lutadores não apenas dominaram o ringue, mas também se tornaram ícones culturais, inspirando milhões de pessoas ao redor do mundo com suas habilidades e histórias de superação.
+
+O boxe tem um impacto profundo na cultura ocidental, sendo frequentemente retratado em filmes, livros e outras formas de mídia. A disciplina, a resistência física e mental e a estratégia envolvida no boxe fazem dele um esporte completo e fascinante, que continua a atrair novos praticantes e fãs a cada geração.
+
+Origem na Grécia Antiga.
+
+Utiliza apenas os punhos para atacar e defender.
+
+Produziu grandes nomes como Muhammad Ali e Mike Tyson.
+
+</p>
+  
+        </div>
+
+        <div class="pagination">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <div class="slide-buttons">
+            <button class="prev-btn">❮</button>
+            <button class="next-btn">❯</button>
+        </div>
+    </div>
+</body>
+ <body>
+
+    <!-- SLIDE AQUI -->
+    <div class="slide-container">
+        <div class="slide">
+            <h2>Judo</h2>
+            <p>O judô é uma arte marcial originária do Japão, criada por Jigoro Kano em 1882. Kano desenvolveu o judô a partir do jiu-jitsu tradicional japonês, com o objetivo de criar uma prática que enfatizasse a técnica e a alavancagem ao invés da força bruta. O judô é caracterizado por suas técnicas de projeção, imobilização, estrangulamento e chave de braço, que podem ser usadas tanto em competições quanto em defesa pessoal.
+
+Uma das principais contribuições do judô foi a introdução de um sistema de graduação por faixas, que indica o nível de habilidade e conhecimento do praticante. Esse sistema foi adotado por muitas outras artes marciais e se tornou um padrão em disciplinas de combate. O judô também se destaca por seu espírito de respeito e disciplina, valores fundamentais que são ensinados a todos os praticantes.
+
+O judô foi a primeira arte marcial a se tornar um esporte olímpico, estreando nos Jogos Olímpicos de Tóquio em 1964. Desde então, tem sido uma presença constante nos Jogos, promovendo a paz e a amizade entre as nações através do esporte. O judô é praticado por milhões de pessoas em todo o mundo e continua a crescer em popularidade.
+
+Criado por Jigoro Kano em 1882.
+
+Enfatiza técnica e alavancagem.
+
+Primeira arte marcial a se tornar um esporte olímpico.</p>
+     
+        </div>
+
+        <div class="pagination">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <div class="slide-buttons">
+            <button class="prev-btn">❮</button>
+            <button class="next-btn">❯</button>
+        </div>
+    </div>
+
+</body>
+<body>
+
+    <!-- SLIDE AQUI -->
+    <div class="slide-container">
+        <div class="slide">
+            <h2>Taekwondo</h2>
+            <p>O taekwondo é uma arte marcial originária da Coreia, que se destaca por seu foco em chutes altos, rápidos e potentes. Fundado por Choi Hong Hi em 1955, o taekwondo combina técnicas de combate, defesa pessoal, esporte e exercícios físicos. A prática é conhecida por sua ênfase na disciplina, no respeito e na perseverança, valores que são ensinados desde os níveis iniciais até os mais avançados.
+
+O taekwondo utiliza um sistema de graduação por faixas, onde os praticantes progridem de faixas brancas (iniciantes) até faixas pretas (avançados), passando por várias cores intermediárias. Cada faixa representa um nível de habilidade e conhecimento, e os exames de graduação incluem demonstrações de técnicas, formas (pumsae) e combates.
+
+O taekwondo é um esporte olímpico desde os Jogos de Sydney em 2000. Sua inclusão no programa olímpico ajudou a popularizar a arte marcial em todo o mundo, atraindo milhões de praticantes e espectadores. O taekwondo é praticado em mais de 200 países, tornando-se uma das artes marciais mais conhecidas e respeitadas globalmente.
+
+Originário da Coreia.
+
+Foco em chutes altos e potentes.
+
+Esporte olímpico desde os Jogos de Sydney em 2000.</p>
+        </div>
+
+    </p>
+        
+        </div>
+
+        <div class="pagination">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <div class="slide-buttons">
+            <button class="prev-btn">❮</button>
+            <button class="next-btn">❯</button>
+        </div>
+    </div>
+
+</body>
+
+<img src="https://media.istockphoto.com/id/509430084/pt/foto/a-rapariga-com-cinto-preto-karat%C3%A9.jpg?s=612x612&w=0&k=20&c=XclEM8GBVeCyNnrmn77-5uOiX7i5UGbeG5J98unBVk8=" alt="Lutas" class="img-fluid rounded">
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="py-5">
+  <div class="container" style="max-width: 450px;">
+    <h2 class="text-center text-warning mb-4">Login</h2>
+
+    <div class="card p-4" style="background: #111; border: 1px solid #333; border-radius: 12px;">
+      <form>
+        <div class="mb-3">
+          <label class="form-label text-white">E-mail</label>
+          <input type="email" class="form-control" placeholder="Seu e-mail" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-white">Senha</label>
+          <input type="password" class="form-control" placeholder="Sua senha" required>
+        </div>
+
+        <button type="submit" class="btn btn-warning w-100 fw-bold mt-2">
+          Entrar
+        </button>
+
+        <p class="mt-3 text-center text-secondary">
+          Não tem conta?
+          <a href="#register" class="text-warning">Registrar</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+</div>
+<script>
+
+// Alternância entre telas
+function showRegister() {
+  document.getElementById("login-screen").style.display = "none";
+  document.getElementById("register-screen").style.display = "flex";
+}
+
+function showLogin() {
+  document.getElementById("register-screen").style.display = "none";
+  document.getElementById("login-screen").style.display = "flex";
+}
+
+// Registrar Usuário
+function registerUser(event) {
+  event.preventDefault();
+
+  let name = document.getElementById("regName").value;
+  let email = document.getElementById("regEmail").value;
+  let password = document.getElementById("regPassword").value;
+
+  let users = JSON.parse(localStorage.getItem("users") || "[]");
+
+  // Verifica se e-mail já existe
+  if (users.some(u => u.email === email)) {
+    alert("Este e-mail já está cadastrado!");
+    return;
+  }
+
+  users.push({ name, email, password });
+
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("Conta criada com sucesso!");
+  showLogin();
+}
+
+// Login do Usuário
+function loginUser(event) {
+  event.preventDefault();
+
+  let email = document.getElementById("loginEmail").value;
+  let password = document.getElementById("loginPassword").value;
+
+  let users = JSON.parse(localStorage.getItem("users") || "[]");
+
+  let user = users.find(u => u.email === email && u.password === password);
+
+  if (!user) {
+    alert("E-mail ou senha incorretos!");
+    return;
+  }
+
+  // Salvar usuário logado
+  localStorage.setItem("loggedUser", JSON.stringify(user));
+
+  loadUser();
+}
+
+// Carregar usuário logado
+function loadUser() {
+  let user = JSON.parse(localStorage.getItem("loggedUser"));
+
+  if (!user) return;
+
+  document.getElementById("userDisplay").innerText = "Olá, " + user.name;
+
+  // Esconde login e mostra site
+  document.getElementById("login-screen").style.display = "none";
+  document.getElementById("register-screen").style.display = "none";
+  document.getElementById("site-content").style.display = "block";
+}
+
+// Logout
+function logout() {
+  localStorage.removeItem("loggedUser");
+  location.reload(); // volta para o login
+}
+
+// Ao abrir o site, verifica se está logado
+window.onload = function() {
+  let user = JSON.parse(localStorage.getItem("loggedUser"));
+  if (user) {
+    loadUser();
+  }
+};
+
+</script>
+<script>
+let currentSlide = 0;
+const dots = document.querySelectorAll(".dot");
+
+function updatePagination(index) {
+    dots.forEach(dot => dot.classList.remove("active"));
+    dots[index].classList.add("active");
+}
+
+document.querySelector(".next-btn").addEventListener("click", () => {
+    currentSlide = (currentSlide + 1) % dots.length;
+    updatePagination(currentSlide);
+});
+
+document.querySelector(".prev-btn").addEventListener("click", () => {
+    currentSlide = (currentSlide - 1 + dots.length) % dots.length;
+    updatePagination(currentSlide);
+});
+</script>
+</body>
+</body>
+</html>
